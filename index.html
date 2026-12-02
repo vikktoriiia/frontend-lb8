@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Інтернет-магазин жіночого одягу">
+    <meta name="keywords" content="Одяг, мода, жіноча колекція">
+
+    <title>Усенко В.С. ІО-41 — Лабораторна №8, варіант 19</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+<!-- Верхня інформаційна панель -->
+<div class="top-bar">
+    <div class="top-left">
+        <span>Україна | UAH</span>
+        <span>Навчальний магазин</span>
+    </div>
+
+    <div class="top-right">
+        <a href="#products" data-filter="new">Новинки</a>
+        <a href="#collection">Колекції</a>
+        <a href="#footer">Контакти</a>
+    </div>
+</div>
+
+<!-- Шапка сайту -->
+<header class="header" id="home">
+
+    <a href="#home" class="logo">Estore<span>.</span></a>
+
+    <button class="menu-toggle" id="menu-toggle"
+            aria-label="Відкрити меню"
+            aria-expanded="false"
+            aria-controls="navigation">
+        ☰
+    </button>
+
+    <nav class="navigation" id="navigation">
+        <ul class="nav-list">
+
+            <li><a href="#home">Головна</a></li>
+
+            <li class="dropdown">
+
+                <button class="dropdown-button"
+                        aria-expanded="false"
+                        aria-controls="catalog-menu">
+                    Каталог ▾
+                </button>
+
+                <ul class="dropdown-menu" id="catalog-menu">
+                    <li>
+                        <a href="#products" data-filter="all">
+                            Усі товари
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" data-filter="outerwear">
+                            Верхній одяг
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" data-filter="dresses">
+                            Сукні та сарафани
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" data-filter="tops">
+                            Топи та корсети
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#products" data-filter="jeans">
+                            Джинси
+                        </a>
+                    </li>
+                </ul>
+
+            </li>
+
+            <li>
+                <a href="#products" data-filter="new">Новинки</a>
+            </li>
+
+            <li><a href="#collection">Колекції</a></li>
+            <li><a href="#footer">Контакти</a></li>
+
+        </ul>
+    </nav>
+
+    <div class="header-actions">
+
+        <!-- Пошук -->
+        <div class="search-box">
+            <input type="search"
+                   id="search-input"
+                   placeholder="Пошук товарів..."
+                   aria-label="Пошук товарів">
+
+            <button id="search-button" aria-label="Знайти">
+                <svg width="19" height="19"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.5">
+                    <circle cx="10" cy="10" r="7"/>
+                    <path d="M15 15 L21 21"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Обране -->
+        <button class="icon-button"
+                id="favorites-button"
+                aria-label="Обрані товари">
+
+            <svg width="26" height="26"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7
+                         10.9 4.6a5.5 5.5 0 0 0-7.8 7.8
+                         L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/>
+            </svg>
+
+            <span class="counter" id="favorites-count">0</span>
+        </button>
+
+        <!-- Кошик -->
+        <button class="icon-button"
+                id="cart-button"
+                aria-label="Кошик">
+
+            <svg width="26" height="26"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.5">
+                <path d="M3 7h18l-1 14H4L3 7Z"/>
+                <path d="M8 8V5a4 4 0 0 1 8 0v3"/>
+            </svg>
+
+            <span class="counter" id="cart-count">0</span>
+        </button>
+
+        <a href="#products"
+           data-filter="all"
+           class="button header-button">
+            Shop Now
+        </a>
+
+    </div>
+</header>
+
+<main>
+
+    <!-- Головний банер -->
+    <section class="hero">
+
+        <div class="hero-image">
+            <img src="images/hero.jpg"
+                 alt="Зимова колекція жіночого одягу">
+        </div>
+
+        <div class="hero-content">
+            <span class="subtitle">NEW SEASON 2026</span>
+
+            <h1>Winter<br>Collection</h1>
+
+            <p>
+                Відкрий для себе нову зимову колекцію.
+                Елегантність у кожній деталі.
+            </p>
+
+            <a href="#products" class="button" data-filter="all">
+                Переглянути колекцію
+            </a>
+        </div>
+
+    </section>
+
+    <!-- Категорії -->
+    <section class="categories container" id="categories">
+
+        <h2 class="section-title">Shop by Category</h2>
+
+        <div class="category-grid">
+
+            <a href="#products"
+               class="category-card"
+               data-filter="outerwear">
+
+                <img src="images/category1.webp"
+                     alt="Верхній одяг">
+
+                <div class="category-content">
+                    <h3>Верхній одяг</h3>
+                    <span>Переглянути →</span>
+                </div>
+            </a>
+
+            <a href="#products"
+               class="category-card"
+               data-filter="dresses">
+
+                <img src="images/category2.webp"
+                     alt="Сукні та сарафани">
+
+                <div class="category-content">
+                    <h3>Сукні та сарафани</h3>
+                    <span>Переглянути →</span>
+                </div>
+            </a>
+
+            <a href="#products"
+               class="category-card"
+               data-filter="tops">
+
+                <img src="images/category3.webp"
+                     alt="Топи та корсети">
+
+                <div class="category-content">
+                    <h3>Топи та корсети</h3>
+                    <span>Переглянути →</span>
+                </div>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Каталог -->
+    <section class="products container" id="products">
+
+        <div class="products-header">
+
+            <h2 class="section-title">Latest Products</h2>
+
+            <div class="filters">
+
+                <button class="filter-button active"
+                        data-filter="all"
+                        aria-pressed="true">
+                    Усі
+                </button>
+
+                <button class="filter-button"
+                        data-filter="new"
+                        aria-pressed="false">
+                    Новинки
+                </button>
+
+                <button class="filter-button"
+                        data-filter="popular"
+                        aria-pressed="false">
+                    Популярні
+                </button>
+
+                <button class="filter-button"
+                        data-filter="favorites"
+                        aria-pressed="false">
+                    Обране
+                </button>
+
+            </div>
+
+        </div>
+
+        <p id="filter-status" aria-live="polite"></p>
+
+        <!-- Картки формуються через JavaScript -->
+        <div class="product-grid" id="product-grid"></div>
+
+        <p id="no-results" hidden>
+            За вашим запитом товарів не знайдено.
+        </p>
+
+    </section>
+
+    <!-- Рекламний банер -->
+    <section class="promo container">
+
+        <div class="promo-banner">
+
+            <img src="images/banner.jpg"
+                 alt="Колекція Midnight Call">
+
+            <a href="#products"
+               class="button promo-button"
+               data-filter="all">
+                Переглянути колекцію
+            </a>
+
+        </div>
+
+        <!-- Аксесуари -->
+        <div class="accessories">
+
+            <img src="images/accessories.jpg"
+                 alt="Жіночі аксесуари">
+
+            <div class="accessories-content">
+                <span class="subtitle">DETAILS MATTER</span>
+
+                <h3>Accessories</h3>
+
+                <p>Деталі, які доповнюють твій образ.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Колекція місяця -->
+    <section class="monthly-collection container" id="collection">
+
+        <div class="collection-description">
+
+            <span class="subtitle">EDITOR'S CHOICE</span>
+
+            <h2>Best Collection<br>of This Month</h2>
+
+            <p>
+                Створюй стильні образи разом із нашою
+                добіркою найкращих моделей сезону.
+            </p>
+
+            <a href="#products"
+               class="button"
+               data-filter="all">
+                Shop Now
+            </a>
+
+            <img src="images/jeans.webp"
+                 alt="Колекція джинсового одягу"
+                 class="jeans-image">
+
+        </div>
+
+        <div class="collection-main-image">
+
+            <img src="images/collection.webp"
+                 alt="Найкраща колекція місяця">
+
+        </div>
+
+        <div class="collection-items">
+
+            <button class="collection-item"
+                    data-open-product="1">
+
+                <span>Верхній одяг</span>
+
+                <img src="images/product1.webp"
+                     alt="Чорний жакет">
+
+            </button>
+
+            <button class="collection-item"
+                    data-open-product="6">
+
+                <span>Стильні корсети</span>
+
+                <img src="images/product6.webp"
+                     alt="Рожевий корсет">
+
+            </button>
+
+            <button class="collection-item"
+                    data-open-product="2">
+
+                <span>Джинсова колекція</span>
+
+                <img src="images/product2.webp"
+                     alt="Темно-сині джинси">
+
+            </button>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Підвал сайту -->
+<footer class="footer" id="footer">
+
+    <div class="footer-content container">
+
+        <div>
+            <a href="#home" class="logo">Estore<span>.</span></a>
+
+            <p>
+                Сучасний жіночий одяг.
+                Елегантність та індивідуальність.
+            </p>
+        </div>
+
+        <div>
+            <h3>Навігація</h3>
+            <a href="#home">Головна</a>
+            <a href="#categories">Категорії</a>
+            <a href="#products" data-filter="all">Каталог</a>
+            <a href="#collection">Колекції</a>
+        </div>
+
+        <div>
+            <h3>Інформація</h3>
+            <p>Україна, Київ</p>
+            <p>Навчальний вебпроєкт</p>
+            <p>Лабораторна робота №8</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 Estore. Усенко Вікторія, ІО-41.
+    </div>
+
+</footer>
+
+<!-- Модальне вікно товару -->
+<dialog class="modal product-modal"
+        id="product-modal"
+        aria-labelledby="modal-name">
+
+    <button class="modal-close"
+            data-close="product-modal"
+            aria-label="Закрити">
+        ×
+    </button>
+
+    <div class="modal-content">
+
+        <div class="modal-image">
+            <img id="modal-image"
+                 src="images/product1.webp"
+                 alt="Фото товару">
+        </div>
+
+        <div class="modal-details">
+
+            <span class="subtitle">ESTORE COLLECTION</span>
+
+            <h2 id="modal-name"></h2>
+
+            <p class="modal-price" id="modal-price"></p>
+
+            <div class="rating" id="modal-rating"></div>
+
+            <p class="modal-description"
+               id="modal-description"></p>
+
+            <div class="size-section">
+
+                <h3>Оберіть розмір:</h3>
+
+                <div class="size-options" id="size-options">
+
+                    <button class="size-button"
+                            data-size="XS"
+                            aria-pressed="false">XS</button>
+
+                    <button class="size-button"
+                            data-size="S"
+                            aria-pressed="false">S</button>
+
+                    <button class="size-button"
+                            data-size="M"
+                            aria-pressed="false">M</button>
+
+                    <button class="size-button"
+                            data-size="L"
+                            aria-pressed="false">L</button>
+
+                </div>
+
+                <p id="size-error" class="size-error" hidden>
+                    Будь ласка, оберіть розмір.
+                </p>
+
+            </div>
+
+            <button class="button add-to-cart"
+                    id="add-to-cart">
+                Додати до кошика
+            </button>
+
+            <button class="modal-favorite"
+                    id="modal-favorite"
+                    aria-pressed="false">
+                ♡ Додати до обраного
+            </button>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+<!-- Модальне вікно кошика -->
+<dialog class="modal cart-modal"
+        id="cart-modal"
+        aria-labelledby="cart-title">
+
+    <button class="modal-close"
+            data-close="cart-modal"
+            aria-label="Закрити">
+        ×
+    </button>
+
+    <h2 id="cart-title">Shopping Bag</h2>
+
+    <p class="cart-subtitle">Ваш кошик</p>
+
+    <div id="cart-items"></div>
+
+    <div class="cart-summary">
+
+        <span>Загальна вартість:</span>
+
+        <strong id="cart-total">0 ₴</strong>
+
+    </div>
+
+    <button class="button continue-shopping"
+            data-close="cart-modal">
+        Продовжити покупки
+    </button>
+
+    <p class="demo-note">
+        Демонстраційний кошик навчального магазину.
+    </p>
+
+</dialog>
+
+<!-- Сповіщення -->
+<div class="toast"
+     id="toast"
+     role="status"
+     aria-live="polite"></div>
+
+</body>
+</html>
